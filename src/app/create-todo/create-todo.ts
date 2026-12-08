@@ -33,7 +33,7 @@ export class CreateTodo implements OnInit{
   });
 
   create(): void {
-    const values = this.form.value;
+    const values = this.form.value;     //liest die akktuellen werte vom formular und speichert sie in 'values'
 
     const newTodo = {
       title: values.titleControl || '',

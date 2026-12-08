@@ -19,7 +19,7 @@ export class EditTodo implements OnInit {
   private router = inject(Router);
 
 
-  todo?: Todo;
+  todo?: Todo;      //legt komponente namens ttodo fest durch modell Todo
 
   form = new FormGroup({
     titleControl: new FormControl<string>(''),
@@ -30,20 +30,20 @@ export class EditTodo implements OnInit {
 
   //Get one Todo per id
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+    const id = this.route.snapshot.paramMap.get('id');   // liest den Wert :id aus der aktuellen URL
 
     if (id) {
       this.bs.getOne(id).then(
         todo => {
           this.todo = todo;
 
-          this.form.patchValue({
+          this.form.patchValue({    //patchValue setzt die Werte die vom Backend kommen in die felder des formulars
             titleControl: todo.title,
             categoryControl: todo.category,
             dueDateControl: todo.dueDate?.substring(0, 10) || '',
             statusControl: todo.status,
           });
-          this.bs.getCategories().then(
+          this.bs.getCategories().then(   //Laden aller categorien für Dropdpwn
             categories => this.categories = categories
           );
         });
@@ -52,7 +52,7 @@ export class EditTodo implements OnInit {
 
   // Update Todo
   update(): void {
-    const values = this.form.value;
+    const values = this.form.value;   //liest die akktuellen werte vom formular und speichert sie in 'values'
 
     if (this.todo) {
       this.todo.title = values.titleControl || '';

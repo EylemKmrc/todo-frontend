@@ -2,7 +2,7 @@
   <div class="col-12 col-md-10 col-lg-8">
     <div class="card shadow p-5">
 
-      <form [formGroup]="form" (ngSubmit)="update()">
+      <form [formGroup]="form" (ngSubmit)="update()">   <!--- update das formular  --->
         <h2>Eintrag bearbeiten</h2>
 
         <div class="mb-3">
@@ -38,7 +38,7 @@
             formControlName="dueDateControl">
         </div>
 
-        <div class="mb-3">
+        <div class="mb-3">       <!--- Radio buttons für status  --->
           <label class="form-label d-block">Status</label>
 
           <div class="d-flex gap-3">
@@ -61,7 +61,7 @@
 
 
         <div class="text-end mt-4">
-          <button type="submit" class="btn btn-primary">Speichern</button>
+          <button type="submit" class="btn btn-primary">Speichern</button>      <!--- bei. klick auf den button aufruf von update()  --->
         </div>
 
       </form>

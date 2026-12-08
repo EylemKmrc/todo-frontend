@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { Todo} from './todo'; //Todo interface importieren für getAll()
+import { Todo } from './todo'; //Todo interface importieren für getAll()
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root',   //stellt den Service der ganzen Anwendung bereit
 })
 export class BackendService {
 
@@ -22,7 +22,7 @@ export class BackendService {
   async create(newTodo: { title: string; category: string; dueDate?: string }) {
     let response = await fetch(this.apiURL + '/todos', {
       method: 'POST',
-      body: JSON.stringify(newTodo),
+      body: JSON.stringify(newTodo),  //body wird an be gesendet
       headers: {
         'Content-Type': 'application/json',
       },

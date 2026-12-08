@@ -1,4 +1,5 @@
 <div class="container my-5">
+  <!--- Header Zeile mit Überschrift und Button --->
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h1 class="mb-0">Meine To-Do's</h1>
 
@@ -7,18 +8,17 @@
     </a>
   </div>
 
-  <div class="row">
+  <div class="row">  <!---  --->
     <div class="col-md-4 mb-3">
       <div class="card shadow p-3">
         <h2 class="text-center">Offen</h2>
 
-        @for (todo of todos; track todo._id) {
+        @for (todo of todos; track todo._id) {    <!-- jedes ttodo im todoAray wird durchlaufen --->
           @if (todo.status === 'offen') {
-            <div class="card p-3 mb-3">
+            <div class="card p-3 mb-3">   <!--- Gestaltung einer ttodo karte --->
 
-              <div class="d-flex justify-content-between align-items-start">
+              <div class="d-flex justify-content-between align-items-start">  <!--- bereich für überschrift und icons --->
                 <h5>{{ todo.title }}</h5>
-
 
                 <div class="d-flex align-items-center gap-2">
                   <a [routerLink]="['/edit', todo._id]">
@@ -49,11 +49,11 @@
       <div class="card shadow p-3">
         <h2 class="text-center">In Bearbeitung</h2>
 
-        @for (todo of todos; track todo._id) {
+        @for (todo of todos; track todo._id) {      <!--- jedes ttodo im todoAray wird durchlaufen --->
           @if (todo.status === 'in Bearbeitung') {
-            <div class="card p-3 mb-3">
+            <div class="card p-3 mb-3">        <!--- Gestaltung einer ttodo karte --->
 
-              <div class="d-flex justify-content-between align-items-start">
+              <div class="d-flex justify-content-between align-items-start">    <!--- bereich für überschrift und icons --->
                 <h5>{{ todo.title }}</h5>
 
                 <div class="d-flex align-items-center gap-2">
@@ -86,11 +86,11 @@
       <div class="card shadow p-3">
         <h2 class="text-center">Erledigt</h2>
 
-        @for (todo of todos; track todo._id) {
+        @for (todo of todos; track todo._id) {       <!--- jedes ttodo im todoAray wird durchlaufen --->
           @if (todo.status === 'erledigt') {
-            <div class="card p-3 mb-3">
+            <div class="card p-3 mb-3">       <!--- Gestaltung einer ttodo karte --->
 
-              <div class="d-flex justify-content-between align-items-start">
+              <div class="d-flex justify-content-between align-items-start">    <!--- bereich für überschrift und icons --->
                 <h5>{{ todo.title }}</h5>
 
                 <div class="d-flex align-items-center gap-2">
